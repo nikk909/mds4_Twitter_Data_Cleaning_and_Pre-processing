@@ -16,6 +16,8 @@ Open `Twitter_Cleaning_and_Analysis.ipynb` and run top to bottom (downloads NLTK
 
 ## Architecture
 
+![Pipeline architecture](docs/architecture.png)
+
 ```text
 tweets50k.csv
   -> load + schema checks
@@ -72,4 +74,4 @@ Limitations: unequal time windows across accounts; VADER on non-English text; TF
 ## Documentation split
 
 - **This README:** technical system documentation for reviewers.  
-- **`term_paper.md`:** academic term paper (critical reflection + reporting) — planned separately; not this file.
+- **Paper files:** [file/学期论文终稿_EN.md](file/学期论文终稿_EN.md) and `Twitter Account Behaviour Comparison — Term Paper Yue Ma.pdf` contain the academic write-up and paper-facing figures.
