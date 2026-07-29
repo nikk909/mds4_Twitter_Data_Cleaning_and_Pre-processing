@@ -1,8 +1,8 @@
 # Twitter Data Cleaning and Analysis (MDS4)
 
-Reproducible pipeline from raw Twitter CSV toward analysis-ready data, sentiment, user similarity, and anomaly-oriented extensions.
+Reproducible pipeline from raw Twitter CSV to analysis-ready data, VADER sentiment, user similarity, and anomaly-oriented extensions.
 
-**Focus authors:** `cnnbrk` (news) vs `YouTube` (platform).
+**Focus authors:** `cnnbrk` (news) vs `YouTube` (platform). Similarity is computed across all 20 accounts.
 
 ## Setup
 
@@ -12,18 +12,61 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Open `Twitter_Cleaning_and_Analysis.ipynb` and run cells top to bottom.
+Open `Twitter_Cleaning_and_Analysis.ipynb` and run top to bottom (downloads NLTK `stopwords` / `vader_lexicon` on first run).
+
+## Architecture
+
+```text
+tweets50k.csv
+  -> load + schema checks
+  -> clean (drop geo/id, missing, datetime)
+  -> visibility / data-gap checks
+  -> text clean + stopwords
+  -> VADER (compound + label)
+  -> teacher-style analyses (focus: cnnbrk vs YouTube)
+  -> user similarity (0.5 behavior/sentiment + 0.5 TF-IDF)
+  -> sentiment spikes + agglomerative clustering
+  -> assertions
+```
 
 ## Data
 
-- File: `tweets50k.csv` (~52k tweets, 20 accounts)
+- File: `tweets50k.csv` (~52,543 tweets, 20 accounts; retweets neglected)
 - Source: [Harvard Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/JBXKFD)
+- Core fields: `author`, `content`, `date_time`, `language`, `number_of_likes`, `number_of_shares`
+- Dropped for analysis: `country`, `latitude`, `longitude`, `id` (mostly missing / unused)
 
-## Status
+### Quality assumptions
 
-Project setup skeleton (GitHub issue #3). Cleaning, VADER, similarity, docs, and term paper will be added in later commits (#4–#8).
+- Missing `content` / `author` / unparseable `date_time` rows are dropped.
+- Account time spans differ (e.g. `cnnbrk` is short); trends and similarity should be interpreted with that visibility gap in mind.
 
-## Documentation
+## Algorithms
 
-- This README: technical documentation (to be expanded in #7).
-- `term_paper.md`: academic term paper (planned in #8; separate from README).
+### VADER
+
+Rule/lexicon sentiment for social short text (`nltk` `SentimentIntensityAnalyzer`). We store `compound` and map labels with ±0.05 thresholds (same as the course example notebook). Limits: lexicon coverage, sarcasm, non-English tweets.
+
+### User similarity
+
+Per-author features: posting rate, length, likes/shares, language diversity, mean/std compound, pos/neu/neg rates.  
+`S_beh` = cosine after `StandardScaler`.  
+`S_txt` = TF-IDF (`no_stopwords`) cosine.  
+`S = 0.5 * S_beh + 0.5 * S_txt`.
+
+### Extensions
+
+1. Visibility / data-gap checks (counts, span_days, null rates)  
+2. Sentiment spikes: monthly compound z-score, `|z| >= 2`  
+3. Agglomerative clustering on scaled behavior/sentiment features (k via silhouette 3–6)
+
+## Results & limitations
+
+See executed outputs in `Twitter_Cleaning_and_Analysis.ipynb` (figures/tables for volume, sentiment, similarity heatmap, spikes, clusters).
+
+Limitations: unequal time windows across accounts; VADER on non-English text; TF-IDF ignores word order; similarity is descriptive, not a proven bot detector.
+
+## Documentation split
+
+- **This README:** technical system documentation for reviewers.  
+- **`term_paper.md`:** academic term paper (critical reflection + reporting) — planned separately; not this file.
