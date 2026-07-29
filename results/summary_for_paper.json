@@ -1,0 +1,197 @@
+{
+  "n_raw": 52542,
+  "dropped_missing": 0,
+  "dropped_datetime": 0,
+  "n_ready": 52542,
+  "n_authors": 20,
+  "focus_gaps": [
+    {
+      "author": "YouTube",
+      "n_tweets": 3077,
+      "span_days": 411,
+      "tweets_per_day": 7.48661800486618,
+      "empty_content_rate": 0.0,
+      "missing_language_rate": 0.0,
+      "min_date": "2015-12-09 20:18:00",
+      "max_date": "2017-01-24 02:30:00"
+    },
+    {
+      "author": "cnnbrk",
+      "n_tweets": 1842,
+      "span_days": 183,
+      "tweets_per_day": 10.065573770491802,
+      "empty_content_rate": 0.0,
+      "missing_language_rate": 0.0,
+      "min_date": "2016-07-17 16:43:00",
+      "max_date": "2017-01-17 13:05:00"
+    }
+  ],
+  "sentiment_categories": {
+    "negative": {
+      "cnnbrk": 1045,
+      "YouTube": 365
+    },
+    "neutral": {
+      "cnnbrk": 436,
+      "YouTube": 1466
+    },
+    "positive": {
+      "cnnbrk": 361,
+      "YouTube": 1246
+    }
+  },
+  "mean_sentiment": {
+    "cnnbrk": -0.2448009771986971,
+    "YouTube": 0.16175209619759506
+  },
+  "avg_likes": {
+    "cnnbrk": 807.7350705754615,
+    "YouTube": 1271.899252518687
+  },
+  "lang_en": {
+    "cnnbrk": 1834,
+    "YouTube": 2931
+  },
+  "n_languages": {
+    "cnnbrk": 8,
+    "YouTube": 19
+  },
+  "neighbors": {
+    "cnnbrk": {
+      "BarackObama": 0.2948,
+      "YouTube": 0.2267,
+      "ladygaga": 0.0822,
+      "ddlovato": 0.0684,
+      "TheEllenShow": 0.0354
+    },
+    "YouTube": {
+      "instagram": 0.5617,
+      "KimKardashian": 0.5429,
+      "rihanna": 0.4561,
+      "katyperry": 0.4095,
+      "shakira": 0.2526
+    }
+  },
+  "spikes": {
+    "cnnbrk": [],
+    "YouTube": [
+      {
+        "month": "2015-12-31",
+        "mean": 0.09305106382978724,
+        "z": -2.036878900375429
+      },
+      {
+        "month": "2016-09-30",
+        "mean": 0.2414517391304348,
+        "z": 2.5449050054346904
+      }
+    ]
+  },
+  "cluster_k": 3,
+  "silhouette_by_k": {
+    "3": 0.46339222401428104,
+    "4": 0.2038196827599688,
+    "5": 0.22042266748389855,
+    "6": 0.20406829984755542
+  },
+  "focus_clusters": {
+    "cnnbrk": {
+      "cluster": 1,
+      "mean_sentiment": -0.2448009771986971,
+      "tweets_per_day": 10.065573770491802,
+      "avg_likes": 807.7350705754615
+    },
+    "YouTube": {
+      "cluster": 0,
+      "mean_sentiment": 0.16175209619759506,
+      "tweets_per_day": 7.48661800486618,
+      "avg_likes": 1271.899252518687
+    }
+  },
+  "clusters": {
+    "ArianaGrande": 0,
+    "BarackObama": 0,
+    "Cristiano": 0,
+    "KimKardashian": 0,
+    "TheEllenShow": 0,
+    "Twitter": 0,
+    "YouTube": 0,
+    "britneyspears": 0,
+    "cnnbrk": 1,
+    "ddlovato": 0,
+    "instagram": 0,
+    "jimmyfallon": 0,
+    "jtimberlake": 0,
+    "justinbieber": 2,
+    "katyperry": 0,
+    "ladygaga": 0,
+    "rihanna": 0,
+    "selenagomez": 0,
+    "shakira": 0,
+    "taylorswift13": 0
+  },
+  "hashtag_top": {
+    "cnnbrk": {
+      "electionnight": 14,
+      "cnnelection": 8,
+      "demsinphilly": 7,
+      "matthew": 4,
+      "demconvention": 4,
+      "mh370": 3,
+      "cnnkfile": 2,
+      "italyearthquake": 2
+    },
+    "YouTube": {
+      "youtuberewind": 122,
+      "voteirl": 99,
+      "ytredoriginals": 69,
+      "proudtobe": 34,
+      "youtubemusic": 30,
+      "escapethenight": 28,
+      "foursomeshow": 25,
+      "prankacademy": 25
+    }
+  },
+  "extremes": {
+    "cnnbrk": {
+      "describe": {
+        "count": 1842.0,
+        "mean": -0.2448009771986971,
+        "std": 0.44636223962334104,
+        "min": -0.9485,
+        "25%": -0.6486,
+        "50%": -0.296,
+        "75%": 0.0,
+        "max": 0.9062
+      },
+      "most_positive": {
+        "score": 0.9062,
+        "content": "OLYMPICS: Michael Phelps wins 21st Olympic gold medal as US men win 4x200m freestyle relay. https://t.co/YWPEBIAlIq"
+      },
+      "most_negative": {
+        "score": -0.9485,
+        "content": "At least 11 people were killed, 25 hurt when suicide car bomb explodes in outdoor market in Baghdad, police say. https://t.co/Ya12nrLHz7"
+      }
+    },
+    "YouTube": {
+      "describe": {
+        "count": 3077.0,
+        "mean": 0.16175209619759506,
+        "std": 0.3398591576922542,
+        "min": -0.8402,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 0.4404,
+        "max": 0.9538
+      },
+      "most_positive": {
+        "score": 0.9538,
+        "content": "@BethDoctor \"Love is love.  I'm happy for every couple that finds love and makes it last.\" - @johnlegend"
+      },
+      "most_negative": {
+        "score": -0.8402,
+        "content": "He’s no dolphin, but he’ll flip you for real. https://t.co/NRmtSp4LwI https://t.co/ySZEq0ZRIY"
+      }
+    }
+  }
+}

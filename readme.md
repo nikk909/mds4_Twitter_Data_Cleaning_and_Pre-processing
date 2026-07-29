@@ -27,6 +27,7 @@ tweets50k.csv
   -> user similarity (0.5 behavior/sentiment + 0.5 TF-IDF)
   -> sentiment spikes + agglomerative clustering
   -> assertions
+  -> export results/ (figures, tables, summary JSON)
 ```
 
 ## Data
@@ -38,8 +39,10 @@ tweets50k.csv
 
 ### Quality assumptions
 
-- Missing `content` / `author` / unparseable `date_time` rows are dropped.
-- Account time spans differ (e.g. `cnnbrk` is short); trends and similarity should be interpreted with that visibility gap in mind.
+- `date_time` is stored as `DD/MM/YYYY HH:MM` and parsed with `format='%d/%m/%Y %H:%M'`. Without an explicit format, pandas may treat values as US `MM/DD` and drop (or mis-parse) a large share of rows; with the correct format, essentially all timestamps parse and ~52.5k rows remain analysis-ready.
+- Missing `content` / `author` / residual unparseable `date_time` rows are dropped.
+- Account time spans still differ (e.g. `cnnbrk` is short); trends and similarity should be interpreted with that visibility gap in mind.
+- Paper-facing tables/figures are exported under `results/` (`pic/`, `csv/`, `summary_for_paper.json`) when the notebook is run end-to-end.
 
 ## Algorithms
 
@@ -62,7 +65,7 @@ Per-author features: posting rate, length, likes/shares, language diversity, mea
 
 ## Results & limitations
 
-See executed outputs in `Twitter_Cleaning_and_Analysis.ipynb` (figures/tables for volume, sentiment, similarity heatmap, spikes, clusters).
+See executed outputs in `Twitter_Cleaning_and_Analysis.ipynb` and exported artifacts in `results/` (figures/tables for volume, sentiment, similarity heatmap, spikes, clusters).
 
 Limitations: unequal time windows across accounts; VADER on non-English text; TF-IDF ignores word order; similarity is descriptive, not a proven bot detector.
 
