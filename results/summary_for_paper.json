@@ -193,5 +193,111 @@
         "content": "He’s no dolphin, but he’ll flip you for real. https://t.co/NRmtSp4LwI https://t.co/ySZEq0ZRIY"
       }
     }
-  }
+  },
+  "figures": [
+    {
+      "file": "fig03_tweet_count_by_author.png",
+      "step": "3",
+      "title": "Tweet count by author",
+      "x": "Author (categorical)",
+      "y": "Tweet count (integer >= 0)",
+      "range": "y ≈ [1842, 3147]"
+    },
+    {
+      "file": "fig04_timespan_by_author.png",
+      "step": "3",
+      "title": "Time span by author",
+      "x": "Author (categorical)",
+      "y": "Span in days (integer >= 0)",
+      "range": "y ≈ [183, 2593]"
+    },
+    {
+      "file": "fig06_tweets_volume_focus.png",
+      "step": "6",
+      "title": "Tweets per author",
+      "x": "Author",
+      "y": "Tweet count",
+      "range": "y ≈ [1842, 3147]"
+    },
+    {
+      "file": "fig07_monthly_volume_focus.png",
+      "step": "6",
+      "title": "Monthly volume (focus)",
+      "x": "Calendar month",
+      "y": "Tweet count per month",
+      "range": "y ≈ [0, 334]"
+    },
+    {
+      "file": "fig08_sentiment_trends_focus.png",
+      "step": "6",
+      "title": "Monthly mean sentiment",
+      "x": "Time (month)",
+      "y": "Mean VADER compound",
+      "range": "y ∈ [-1, 1]"
+    },
+    {
+      "file": "fig09_language_distribution.png",
+      "step": "6",
+      "title": "Language distribution",
+      "x": "Language code (ISO-like)",
+      "y": "Tweet count",
+      "range": "y ≈ [0, 2931]"
+    },
+    {
+      "file": "fig10_wordcloud_cnnbrk.png",
+      "step": "6",
+      "title": "Word cloud (cnnbrk)",
+      "x": "N/A (image layout)",
+      "y": "N/A; word size ∝ frequency",
+      "range": "top <= 200 tokens"
+    },
+    {
+      "file": "fig10_wordcloud_YouTube.png",
+      "step": "6",
+      "title": "Word cloud (YouTube)",
+      "x": "N/A (image layout)",
+      "y": "N/A; word size ∝ frequency",
+      "range": "top <= 200 tokens"
+    },
+    {
+      "file": "fig11_tweet_length.png",
+      "step": "6",
+      "title": "Tweet length histogram",
+      "x": "Characters per tweet",
+      "y": "Count per bin",
+      "range": "x ≈ [0, 152]"
+    },
+    {
+      "file": "fig12_sentiment_categories.png",
+      "step": "6",
+      "title": "Sentiment categories",
+      "x": "Author",
+      "y": "Tweet count by VADER label",
+      "range": "y ≈ [0, 1466]"
+    },
+    {
+      "file": "fig13_similarity_heatmap.png",
+      "step": "7",
+      "title": "Similarity heatmap",
+      "x": "Author",
+      "y": "Author",
+      "range": "cell value ∈ [0, 1]"
+    },
+    {
+      "file": "fig14_sentiment_spikes.png",
+      "step": "8",
+      "title": "Sentiment spikes",
+      "x": "Time (month)",
+      "y": "Monthly mean compound",
+      "range": "y ∈ [-1, 1]; spikes |z|>=2"
+    },
+    {
+      "file": "fig15_clusters.png",
+      "step": "9",
+      "title": "Cluster membership",
+      "x": "Author",
+      "y": "Cluster id",
+      "range": "y ∈ {0,...,2}"
+    }
+  ]
 }
